@@ -34,14 +34,13 @@ export function AppBackground({ children }: { children: React.ReactNode }) {
       };
     }
 
-    // По умолчанию (без настроек пользователя) — двухцветный мягкий градиент
-    // на chart-токенах темы: они единственные в базовой neutral-палитре
-    // shadcn несут цвет (chart-1..5), поэтому градиент заметен и в светлой,
-    // и в тёмной теме без какой-либо ручной настройки.
+    // По умолчанию (без настроек пользователя) — плоский фон на токене
+    // темы, без декоративного градиента. Решение 2026-09-17 (см. ADR-015):
+    // по образцу официальных дашборд-примеров shadcn/ui (ui.shadcn.com/create,
+    // Neutral/Neutral) — там фон плоский, без gradient wash; раньше здесь был
+    // мягкий градиент на --primary/chart-токенах, но это ровно тот декоративный
+    // приём, которого сторонится чистая Neutral-палитра без акцента.
     return {
-      backgroundImage:
-        "radial-gradient(ellipse 90% 60% at 100% 0%, color-mix(in oklch, var(--chart-1) 16%, transparent), transparent 60%), " +
-        "radial-gradient(ellipse 90% 70% at 0% 100%, color-mix(in oklch, var(--chart-2) 14%, transparent), transparent 60%)",
       backgroundColor: "var(--background)",
     };
   }, [appearance.backgroundImage, appearance.backgroundColor]);

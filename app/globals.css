@@ -3,6 +3,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Токены Adminko 2.0 — см. ADR-015 (HWS Adminko — Журнал архитектурных
+ * решений, Outline). По явному запросу пользователя: только Neutral
+ * (base color + theme), без цветного акцента — точная копия официальных
+ * Theme Tokens shadcn/ui Create (Style: Nova, Base Color: Neutral, Theme:
+ * Neutral, ui.shadcn.com/create), а не самостоятельно подобранная палитра.
+ * Иерархия строится весом/контрастом/обводкой, не цветом.
+ */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -42,11 +50,11 @@
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
+  --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
+  --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -54,11 +62,11 @@
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -70,8 +78,8 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @theme inline {
@@ -122,4 +130,31 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Единая шкала заголовков — вместо произвольных text-* на каждом
+     экране по отдельности. h1 = заголовок экрана (обычно в AppTopbar),
+     h2 = заголовок секции/карточки, h3 = подзаголовок внутри секции. */
+  h1 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+  h3 {
+    @apply text-sm font-semibold;
+  }
+}
+
+/* Без теней нигде в интерфейсе (запрошено явно, 2026-09-17). Компоненты
+   components/ui/* — скопированные shadcn-файлы, многие несут свои
+   shadow-xs/sm/md/lg классы (button, input, card, popover, dialog,
+   sheet, dropdown-menu, select, switch, checkbox, sidebar и т.д.).
+   Правим не каждый файл по отдельности — это стёрлось бы при следующем
+   `shadcn add <component>` (см. ADR-014/017/018 про этот побочный
+   эффект CLI) — а гасим централизованно здесь, одним местом, которое
+   переживает любые будущие `shadcn add`. Иерархия — весом/контрастом/
+   обводкой (см. ADR-015 про переход на чистый Neutral), не тенью.
+   !important осознанно: единственный надёжный способ перебить
+   utility-классы независимо от порядка cascade layers Tailwind v4. */
+* {
+  box-shadow: none !important;
 }

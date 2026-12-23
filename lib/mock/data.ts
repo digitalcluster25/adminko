@@ -70,6 +70,20 @@ export const mockProducts: Product[] = [
   { id: 2, sku: "ESM-2002", name: "EasySteam Comfort 6 кВт", brand: "EasySteam", category: "Электрические печи", priceMin: 410, priceMax: 480, published: true, imageUrl: null },
   { id: 3, sku: "HRV-3003", name: "Harvia Legend 240", brand: "Harvia", category: "Дровяные печи", priceMin: 890, priceMax: 890, published: false, imageUrl: null },
   { id: 4, sku: "NRV-4004", name: "Narvi NC-17", brand: "Narvi", category: "Дровяные печи", priceMin: 720, priceMax: 760, published: true, imageUrl: null },
+  { id: 5, sku: "SNG-1005", name: "Sangens Cariitti 12 кВт", brand: "Sangens", category: "Электрические печи", priceMin: 780, priceMax: 910, published: true, imageUrl: null },
+  { id: 6, sku: "SNG-1006", name: "Sangens Eos 15 кВт", brand: "Sangens", category: "Электрические печи", priceMin: 1050, priceMax: 1050, published: false, imageUrl: null },
+  { id: 7, sku: "ESM-2007", name: "EasySteam Optima 9 кВт", brand: "EasySteam", category: "Электрические печи", priceMin: 560, priceMax: 620, published: true, imageUrl: null },
+  { id: 8, sku: "HRV-3008", name: "Harvia Legend 150", brand: "Harvia", category: "Дровяные печи", priceMin: 640, priceMax: 640, published: true, imageUrl: null },
+  { id: 9, sku: "HRV-3009", name: "Harvia M3 SL", brand: "Harvia", category: "Дровяные печи", priceMin: 510, priceMax: 540, published: true, imageUrl: null },
+  { id: 10, sku: "NRV-4010", name: "Narvi NC-22", brand: "Narvi", category: "Дровяные печи", priceMin: 830, priceMax: 870, published: true, imageUrl: null },
+  { id: 11, sku: "NRV-4011", name: "Narvi Aito", brand: "Narvi", category: "Дровяные печи", priceMin: 990, priceMax: 990, published: false, imageUrl: null },
+  { id: 12, sku: "SNG-1012", name: "Sangens Cariitti 6 кВт", brand: "Sangens", category: "Электрические печи", priceMin: 480, priceMax: 540, published: true, imageUrl: null },
+  { id: 13, sku: "ESM-2013", name: "EasySteam Comfort 9 кВт", brand: "EasySteam", category: "Электрические печи", priceMin: 470, priceMax: 520, published: true, imageUrl: null },
+  { id: 14, sku: "HRV-3014", name: "Harvia Club", brand: "Harvia", category: "Дровяные печи", priceMin: 610, priceMax: 640, published: true, imageUrl: null },
+  { id: 15, sku: "ACC-5001", name: "Термометр банный HWS Basic", brand: "Sangens", category: "Аксессуары", priceMin: 18, priceMax: 18, published: true, imageUrl: null },
+  { id: 16, sku: "ACC-5002", name: "Совок для каменки, 40 см", brand: "Narvi", category: "Аксессуары", priceMin: 24, priceMax: 24, published: true, imageUrl: null },
+  { id: 17, sku: "ACC-5003", name: "Ведро банное 5 л, кедр", brand: "Harvia", category: "Аксессуары", priceMin: 46, priceMax: 46, published: false, imageUrl: null },
+  { id: 18, sku: "ESM-2018", name: "EasySteam Optima 12 кВт", brand: "EasySteam", category: "Электрические печи", priceMin: 690, priceMax: 740, published: true, imageUrl: null },
 ];
 
 export const mockUsers: User[] = [

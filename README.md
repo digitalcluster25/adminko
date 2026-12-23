@@ -16,7 +16,7 @@
 
 ## Стек
 
-Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4. Компоненты `components/ui/*` написаны вручную в духе shadcn/ui (Sidebar, Button) — CLI `shadcn init` недоступен из этого окружения (сеть блокирует `ui.shadcn.com`), поэтому набор компонентов пока минимальный, добавляется по мере проработки экранов.
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4. Компоненты `components/ui/*` — shadcn/ui (стиль new-york). Ранее считалось, что CLI `shadcn add` недоступен из этого окружения (сеть блокирует `ui.shadcn.com`) — перепроверено 2026-09-17: сеть открыта, `npx shadcn@latest add <component>` работает нормально (проверено на `dialog`). Недостающие компоненты добавлять через CLI, а не вручную.
 
 ## Запуск
 

@@ -6,3 +6,5 @@ out/
 _verify-screenshot*.png
 test-results/
 playwright-report/
+outline-export/
+tsconfig.tsbuildinfo
